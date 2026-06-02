@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Jitendra Singh | Laravel Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    #particles-js {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 12, 41, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 210, 255, 0.3);
+      z-index: 1000;
+      padding: 0 5%;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #e0e0e0;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #00d2ff;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #00d2ff;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 80px 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-badge {
+      background: rgba(0, 210, 255, 0.15);
+      border: 1px solid rgba(0, 210, 255, 0.4);
+      border-radius: 40px;
+      padding: 6px 18px;
+      display: inline-block;
+      margin-bottom: 20px;
+      font-size: 0.8rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #00d2ff, #3a7bd5, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: #c0c0e0;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+      color: white;
+      box-shadow: 0 5px 20px rgba(0, 210, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 2px solid #00d2ff;
+      color: #00d2ff;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 210, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .profile-img-wrapper {
+      flex: 0.5;
+      text-align: center;
+      margin: auto;
+    }
+
+    .profile-img {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #00d2ff;
+      box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+      transition: transform 0.3s;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.02);
+    }
+
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 40px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 15px 20px;
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+      transition: all 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: #00d2ff;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #00d2ff;
+    }
+
+    .stat-card div:last-child {
+      font-size: 0.8rem;
+      color: #b0b0d0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, #00d2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      position: relative;
+    }
+
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+      border-radius: 3px;
+    }
+
+    .section-header p {
+      color: #b0b0d0;
+      max-width: 600px;
+      margin: 15px auto 0;
+      font-size: 0.9rem;
+    }
+
+    .about-grid,
+    .skills-grid,
+    .projects-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .about-card,
+    .skill-category,
+    .project-card {
+      flex: 1;
+      /* min-width: 280px; */
+      min-width: 591px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s;
+    }
+
+    .about-card:hover,
+    .skill-category:hover,
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: #00d2ff;
+    }
+
+    .about-card i,
+    .project-card i {
+      font-size: 2rem;
+      color: #00d2ff;
+      margin-bottom: 15px;
+    }
+
+    .about-card h3,
+    .skill-category h3,
+    .project-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .about-card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #c0c0e0;
+    }
+
+    .info-list {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    .info-list li {
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .info-list li i {
+      font-size: 0.9rem;
+      width: 22px;
+      margin-bottom: 0;
+    }
+
+    .skill-item {
+      margin-bottom: 18px;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+      border-radius: 10px;
+      transition: width 1.2s ease;
+    }
+
+    .resume-wrapper {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .resume-header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .resume-header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      color: #00d2ff;
+    }
+
+    .resume-contact {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 10px 0;
+    }
+
+    .resume-contact a,
+    .resume-contact span {
+      color: #c0c0e0;
+      text-decoration: none;
+      font-size: 0.75rem;
+    }
+
+    .resume-contact i {
+      color: #00d2ff;
+      margin-right: 5px;
+    }
+
+    .resume-section {
+      margin-bottom: 25px;
+    }
+
+    .resume-section h2 {
+      font-size: 1.2rem;
+      color: #00d2ff;
+      margin-bottom: 12px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid rgba(0, 210, 255, 0.3);
+      display: inline-block;
+    }
+
+    .resume-section h3 {
+      font-size: 1rem;
+      margin: 12px 0 8px;
+      color: #a855f7;
+    }
+
+    .resume-section p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .resume-list {
+      list-style: none;
+      padding-left: 18px;
+    }
+
+    .resume-list li {
+      padding: 4px 0;
+      font-size: 0.85rem;
+      position: relative;
+    }
+
+    .resume-list li::before {
+      content: '▹';
+      position: absolute;
+      left: -18px;
+      color: #00d2ff;
+    }
+
+    .skills-table,
+    .education-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.75rem;
+    }
+
+    .skills-table th,
+    .skills-table td,
+    .education-table th,
+    .education-table td {
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: left;
+    }
+
+    .skills-table th,
+    .education-table th {
+      background: rgba(0, 210, 255, 0.1);
+      color: #00d2ff;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .contact-info,
+    .contact-form {
+      flex: 1;
+      min-width: 280px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .contact-detail i {
+      font-size: 1.4rem;
+      color: #00d2ff;
+      width: 35px;
+    }
+
+    .contact-detail h4 {
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .contact-detail p {
+      font-size: 0.85rem;
+      color: #c0c0e0;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      color: white;
+      font-family: inherit;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #00d2ff;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+      padding: 10px 20px;
+      border-radius: 50px;
+      color: white;
+      font-weight: 500;
+      font-size: 0.85rem;
+      opacity: 0;
+      transition: 0.3s;
+      z-index: 1100;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: rgba(15, 12, 41, 0.98);
+        backdrop-filter: blur(20px);
+        padding: 20px;
+        text-align: center;
+        gap: 15px;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+
+      .profile-img {
+        width: 180px;
+        height: 180px;
+      }
+
+      .section-header h2 {
+        font-size: 1.6rem;
+      }
+
+      .stats-grid {
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 12px 15px;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 1.5rem;
+      }
+
+      .btn-primary,
+      .btn-outline {
+        padding: 8px 18px;
+        font-size: 0.8rem;
+      }
+
+      .profile-img {
+        width: 200px;
+        height: 200px;
+      }
+
+      .about-card,
+      .skill-category,
+      .project-card {
+        min-width: 100%;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="particles-js"></div>
+
+  <div class="content">
+    <div class="navbar">
+      <div class="nav-container">
+        <div class="logo">Jitendra Shekhawat</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#resume" class="nav-link">Resume</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="menu-icon" id="menuIcon"><i class="fas fa-bars"></i></div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <div class="hero-badge"><i class="fas fa-code"></i> Laravel Developer</div>
+          <h1>Jitendra Singh <span class="gradient-text">Shekhawat</span></h1>
+          <p>Laravel / Full Stack Developer with 2+ years of hands-on experience in designing and developing scalable
+            web applications, admin panels, and backend systems using Laravel, PHP, React.js, MySQL, and MongoDB.</p>
+          <div class="btn-group">
+            <a href="#contact" class="btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
+            <a href="#resume" class="btn-outline"><i class="fas fa-download"></i> View Resume</a>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number" data-count="20">0</div>
+              <div>Happy Clients</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" data-count="20">0</div>
+              <div>Projects</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" data-count="1800">0</div>
+              <div>Hours Support</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" data-count="32">0</div>
+              <div>Hard Workers</div>
+            </div>
+          </div>
+        </div>
+        <div class="profile-img-wrapper">
+          <!-- <img src="https://ui-avatars.com/api/?background=0D8ABC&color=fff&rounded=true&bold=true&size=180&name=Jitendra+Singh" alt="Jitendra Singh Shekhawat" class="profile-img"> -->
+          <img src="./my-photo.png" alt="Jitendra Singh Shekhawat" class="profile-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <h2>About Me</h2>
+          <p>Get to know me better - my background, philosophy, and what drives me as a developer</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <i class="fas fa-user-circle"></i>
+            <h3>Jitendra Singh Shekhawat</h3>
+            <p>Laravel / Full Stack Developer with 2+ years of hands-on experience in designing and developing scalable
+              web applications, admin panels, and backend systems using Laravel, PHP, React.js, MySQL, and MongoDB.
+              Experienced in building secure, responsive, and user-friendly applications with strong expertise in MVC
+              architecture, REST APIs, authentication systems, database management, and server deployment.</p>
+            <ul class="info-list">
+              <!-- <li><i class="fas fa-birthday-cake"></i> Birthday: 18 December 2001</li> -->
+              <li><i class="fas fa-map-marker-alt"></i> City: Jaipur, Rajasthan</li>
+              <li><i class="fas fa-phone"></i> Phone: +91-9571555844</li>
+              <li><i class="fas fa-envelope"></i> Email: jss9571555844@gmail.com</li>
+              <!-- <li><i class="fas fa-graduation-cap"></i> Degree: Master</li> -->
+              <!-- <li><i class="fas fa-briefcase"></i> Freelance: Available</li> -->
+              <!-- <li><i class="fas fa-calendar-alt"></i> Age: 24</li> -->
+            </ul>
+          </div>
+          <div class="about-card">
+            <i class="fas fa-quote-right"></i>
+            <h3>Professional Summary</h3>
+            <p>Proven ability to deliver high-quality solutions for multiple client projects and full-stack
+              applications. I enjoy writing clean, maintainable code and continuously improving my skills to stay
+              up-to-date with the latest trends in web development. Whether it's building a custom CMS, developing an
+              e-commerce platform, or integrating third-party APIs — I focus on delivering reliable and efficient
+              solutions.</p>
+            <p style="margin-top: 15px;">Let's connect and build something great together!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <h2>Technical Skills</h2>
+          <p>My proficiency in various technologies and frameworks</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h3><i class="fas fa-code"></i> Frontend</h3>
+            <div class="skill-item">
+              <div class="skill-info"><span>HTML/CSS/JS</span><span>90%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="90"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>React.js</span><span>70%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="70"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>Bootstrap</span><span>85%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="85"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>AJAX/jQuery</span><span>75%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="75"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-database"></i> Backend & Database</h3>
+            <div class="skill-item">
+              <div class="skill-info"><span>PHP / Laravel</span><span>85%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="85"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>REST APIs</span><span>80%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="80"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>MySQL / MongoDB</span><span>85%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="85"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>Git / GitHub</span><span>75%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="75"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume">
+      <div class="container">
+        <div class="section-header">
+          <h2>Resume</h2>
+          <p>My professional journey, experience, and qualifications</p>
+        </div>
+        <div class="resume-wrapper">
+          <div class="resume-header">
+            <h1>JITENDRA SINGH SHEKHAWAT</h1>
+            <div class="resume-contact">
+              <span><i class="fas fa-envelope"></i> jss9571555844@gmail.com</span>
+              <span><i class="fas fa-phone"></i> +91-9571555844</span>
+              <a href="#"><i class="fab fa-github"></i> github.com/jitendra2529</a>
+              <a href="#"><i class="fab fa-linkedin"></i> linkedin.com/in/jitendra-singh</a>
+            </div>
+          </div>
+
+          <div class="resume-section">
+            <h2>PROFESSIONAL SUMMARY</h2>
+            <p>Laravel / Full Stack Developer with 2+ years of hands-on experience in designing and developing scalable
+              web applications, admin panels, and backend systems using Laravel, PHP, React.js, MySQL, and MongoDB.
+              Experienced in building secure, responsive, and user-friendly applications with strong expertise in MVC
+              architecture, REST APIs, authentication systems, database management, and server deployment.</p>
+          </div>
+
+          <div class="resume-section">
+            <h2>TECHNICAL SKILLS</h2>
+            <table class="skills-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Technologies / Tools</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Programming</td>
+                  <td>PHP, HTML, CSS, JavaScript, AJAX</td>
+                </tr>
+                <tr>
+                  <td>Frontend</td>
+                  <td>React.js, Bootstrap</td>
+                </tr>
+                <tr>
+                  <td>Backend</td>
+                  <td>Laravel, REST APIs</td>
+                </tr>
+                <tr>
+                  <td>Database</td>
+                  <td>MySQL, MongoDB</td>
+                </tr>
+                <tr>
+                  <td>Tools</td>
+                  <td>GitHub, cPanel, phpMyAdmin, Postman</td>
+                </tr>
+                <tr>
+                  <td>Other</td>
+                  <td>MVC, Authentication, RBAC, CRUD, Admin Panels, Deployment</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="resume-section">
+            <h2>PROFESSIONAL EXPERIENCE</h2>
+            <h3>Laravel Developer | A2 Technosoft – India | March 2023 – Present</h3>
+            <ul class="resume-list">
+              <li>Designed and deployed 15+ custom admin panels for client websites with secure login, RBAC, and
+                analytics.</li>
+              <li>Developed 8+ full-stack applications using React.js frontend with Laravel backend APIs.</li>
+              <li>Built comprehensive CRM management system, travel portals, ecommerce platforms, and catering
+                management systems.</li>
+              <li>Implemented RESTful APIs for third-party integrations and mobile applications.</li>
+            </ul>
+          </div>
+
+          <div class="resume-section">
+            <h2>EDUCATION</h2>
+            <table class="education-table">
+              <thead>
+                <tr>
+                  <th>Qualification</th>
+                  <th>Board/Institution</th>
+                  <th>Year</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Higher Secondary (12th)</td>
+                  <td>RBSE</td>
+                  <td>2019</td>
+                </tr>
+                <tr>
+                  <td>Secondary (10th)</td>
+                  <td>RBSE</td>
+                  <td>2017</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="resume-section">
+            <h2>CERTIFICATIONS</h2>
+            <ul class="resume-list">
+              <li>Full Stack Development Certification – A2 Logic Group (2023)</li>
+              <li>Laravel & PHP Development Training – A2 Logic Group (2022–2023)</li>
+            </ul>
+          </div>
+
+          <div class="resume-section">
+            <h2>LANGUAGES</h2>
+            <ul class="resume-list">
+              <li><strong>Hindi:</strong> Native</li>
+              <li><strong>English:</strong> Professional Working Proficiency</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section - All Projects Added -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2>Key Projects</h2>
+          <p>Some of my notable work and contributions - 20+ Projects Delivered</p>
+        </div>
+        <div class="projects-grid">
+          <div class="project-card"><i class="fas fa-laptop-code"></i>
+            <h3>A2 Technosoft</h3>
+            <p>Frontend & Backend Development, Admin Panel</p>
+          </div>
+          <div class="project-card"><i class="fas fa-chalkboard-user"></i>
+            <h3>Sonakshi Hp Gas</h3>
+            <p>Admin Panel with login, role management, analytics</p>
+          </div>
+          <div class="project-card"><i class="fas fa-chart-line"></i>
+            <h3>Kanyapay Dashboard</h3>
+            <p>React + Laravel admin dashboard with REST APIs</p>
+          </div>
+          <div class="project-card"><i class="fas fa-cart-shopping"></i>
+            <h3>Ecommerce Website</h3>
+            <p>Full-stack ecommerce with cart, orders, payment</p>
+          </div>
+          <div class="project-card"><i class="fas fa-building"></i>
+            <h3>Admin Rentals Panel</h3>
+            <p>Property management with CRUD, RBAC, REST APIs</p>
+          </div>
+          <div class="project-card"><i class="fas fa-plane"></i>
+            <h3>Shloka Travels</h3>
+            <p>Frontend + Admin Panel for travel management</p>
+          </div>
+          <div class="project-card"><i class="fas fa-chart-simple"></i>
+            <h3>CRM Management</h3>
+            <p>Laravel Admin CRM for customer relationship management</p>
+          </div>
+          <div class="project-card"><i class="fas fa-palette"></i>
+            <h3>TheScaleStudio</h3>
+            <p>Frontend + Admin Panel for creative agency</p>
+          </div>
+          <div class="project-card"><i class="fas fa-coins"></i>
+            <h3>PayInfintech</h3>
+            <p>React.js based fintech dashboard</p>
+          </div>
+          <div class="project-card"><i class="fas fa-globe"></i>
+            <h3>Gobliar Tour & Travels</h3>
+            <p>Frontend + Backend complete travel portal</p>
+          </div>
+          <div class="project-card"><i class="fas fa-road"></i>
+            <h3>Pathway</h3>
+            <p>Frontend & Backend development</p>
+          </div>
+          <div class="project-card"><i class="fas fa-dumbbell"></i>
+            <h3>Shivam Body Builders</h3>
+            <p>Frontend + Backend for fitness brand</p>
+          </div>
+          <div class="project-card"><i class="fas fa-utensils"></i>
+            <h3>NSC Catering</h3>
+            <p>Frontend + Admin Panel for catering management</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contact Me</h2>
+          <p>Need a reliable PHP and Laravel developer? Feel free to contact me</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-detail"><i class="fas fa-map-marker-alt"></i>
+              <div>
+                <h4>Address</h4>
+                <p>Jaipur, Rajasthan</p>
+              </div>
+            </div>
+            <div class="contact-detail"><i class="fas fa-phone-alt"></i>
+              <div>
+                <h4>Call Us</h4>
+                <p>+91 9571555844</p>
+              </div>
+            </div>
+            <div class="contact-detail"><i class="fas fa-envelope"></i>
+              <div>
+                <h4>Email Us</h4>
+                <p>jss9571555844@gmail.com</p>
+              </div>
+            </div>
+            <div class="contact-detail"><i class="fab fa-github"></i>
+              <div>
+                <h4>GitHub</h4>
+                <p>github.com/jitendra2529</p>
+              </div>
+            </div>
+            <div class="contact-detail"><i class="fab fa-linkedin"></i>
+              <div>
+                <h4>LinkedIn</h4>
+                <p>linkedin.com/in/jitendra-singh</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form">
+            <form id="contactForm">
+              <input type="text" id="name" placeholder="Your Name" required>
+              <input type="email" id="email" placeholder="Your Email" required>
+              <input type="text" id="subject" placeholder="Subject" required>
+              <textarea rows="4" id="message" placeholder="Your Message"></textarea>
+              <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Jitendra Singh Shekhawat | Laravel Full Stack Developer | 20+ Projects Delivered <i class="fas fa-heart"
+          style="color:#ff6b6b;"></i></p>
+    </footer>
+    <div id="toast" class="toast"><i class="fas fa-check-circle"></i> Your message has been sent. Thank you!</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 60, density: { enable: true, value_area: 800 } },
+        color: { value: '#00d2ff' },
+        shape: { type: 'circle' },
+        opacity: { value: 0.4, random: true },
+        size: { value: 2.5, random: true },
+        line_linked: { enable: true, distance: 150, color: '#00d2ff', opacity: 0.15, width: 1 },
+        move: { enable: true, speed: 1.5, direction: 'none', random: true, straight: false, out_mode: 'out' }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } }
+      },
+      retina_detect: true
+    });
+
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateActive() {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 180;
+        if (window.scrollY >= top) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+      });
+    }
+    window.addEventListener('scroll', updateActive);
+    updateActive();
+
+    const menuIcon = document.getElementById('menuIcon');
+    const navList = document.getElementById('navLinks');
+    menuIcon.addEventListener('click', () => navList.classList.toggle('show'));
+    navLinks.forEach(link => link.addEventListener('click', () => navList.classList.remove('show')));
+
+    const counters = document.querySelectorAll('.stat-number');
+    let counted = false;
+
+    function startCounters() {
+      if (counted) return;
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-count'));
+        let current = 0;
+        const increment = target / 50;
+        const updateCounter = () => {
+          current += increment;
+          if (current < target) {
+            counter.innerText = Math.floor(current);
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        updateCounter();
+      });
+      counted = true;
+    }
+
+    const statsSection = document.querySelector('.stats-grid');
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) startCounters();
+    }, { threshold: 0.3 });
+    if (statsSection) observer.observe(statsSection);
+
+    const progressBars = document.querySelectorAll('.progress-fill');
+    const progressObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const width = entry.target.getAttribute('data-width');
+          entry.target.style.width = width + '%';
+          progressObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    progressBars.forEach(bar => progressObserver.observe(bar));
+
+    const form = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast.style.opacity = '1';
+      setTimeout(() => toast.style.opacity = '0', 3000);
+      form.reset();
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    const animateElements = document.querySelectorAll('.about-card, .skill-category, .project-card, .stat-card');
+    const animateObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate');
+          animateObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    animateElements.forEach(el => animateObserver.observe(el));
+  </script>
+</body>
+
+</html>
